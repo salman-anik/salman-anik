@@ -134,7 +134,14 @@ A standalone **React Native & Expo** Android reader app engineered to carry **29
 
 ---
 
-### 3. 🧭 Ewuee — 3D Campus Explorer & Indoor Navigation (Android APK)
+### 3. 🧭 Ewuee — 3D Campus Explorer & Indoor Navigation (Web & Android APK)
+
+<div align="center">
+
+[![Live Web App](https://img.shields.io/badge/Live_Website-ewuee.vercel.app-c44d2d?style=for-the-badge&logo=vercel&logoColor=white)](https://ewuee.vercel.app/)
+[![Download APK](https://img.shields.io/badge/Download_APK-Release_v1.0.0-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://ewuee.vercel.app/ewuee.apk)
+
+</div>
 
 <p align="center">
   <img src="public/projects/ewuee-day.jpg" width="31%" alt="Ewuee 3D Sunset Campus View" />
