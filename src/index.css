@@ -1877,6 +1877,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  opacity: 0.48;
+  transition: opacity 0.3s ease;
+}
+
+[data-theme='dark'] .floating-3d-bg {
+  opacity: 0.62;
 }
 
 .floating-3d-bg canvas {

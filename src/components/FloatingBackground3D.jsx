@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 function FloatingBackground3D({ theme = 'light' }) {
   const containerRef = useRef(null)
@@ -20,7 +22,7 @@ function FloatingBackground3D({ theme = 'light' }) {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
         antialias: true,
-        powerPreference: 'low-power',
+        powerPreference: 'high-performance',
       })
     } catch {
       return
@@ -30,113 +32,68 @@ function FloatingBackground3D({ theme = 'light' }) {
     renderer.setPixelRatio(dpr)
     renderer.setSize(window.innerWidth, window.innerHeight)
     renderer.setClearColor(0x000000, 0)
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.05
     container.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
+    const pmremGenerator = new THREE.PMREMGenerator(renderer)
+    const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environment = envTexture
+
     const camera = new THREE.PerspectiveCamera(
-      45,
+      40,
       window.innerWidth / window.innerHeight,
       0.1,
       100,
     )
-    camera.position.set(0, 0, 14)
+    camera.position.set(0, 1.4, 11.5)
 
-    const rootGroup = new THREE.Group()
-    scene.add(rootGroup)
+    // Studio lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 1.1)
+    scene.add(hemiLight)
 
-    // 1. Primary floating Icosahedron + inner core (right side)
-    const primaryGroup = new THREE.Group()
-    primaryGroup.position.set(4.8, 1.8, -1.5)
-    rootGroup.add(primaryGroup)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8)
+    keyLight.position.set(5, 8, 6)
+    scene.add(keyLight)
 
-    const icoGeo = new THREE.IcosahedronGeometry(2.05, 1)
-    const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x0f766e,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.22,
-    })
-    const icoMesh = new THREE.Mesh(icoGeo, icoMat)
-    primaryGroup.add(icoMesh)
+    const rimLight = new THREE.DirectionalLight(0x2dd4bf, 1.4)
+    rimLight.position.set(-6, 3, -4)
+    scene.add(rimLight)
 
-    const coreGeo = new THREE.IcosahedronGeometry(1.15, 0)
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0x14b8a6,
-      transparent: true,
-      opacity: 0.1,
-    })
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat)
-    primaryGroup.add(coreMesh)
+    const modelPivot = new THREE.Group()
+    scene.add(modelPivot)
 
-    const ringGeo = new THREE.TorusGeometry(2.75, 0.025, 12, 72)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x0f766e,
-      transparent: true,
-      opacity: 0.2,
-    })
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat)
-    ringMesh.rotation.x = Math.PI * 0.36
-    ringMesh.rotation.y = Math.PI * 0.14
-    primaryGroup.add(ringMesh)
+    let mixer = null
+    let loadedModel = null
+    let disposed = false
 
-    // 2. Secondary floating TorusKnot (left side)
-    const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.34, 84, 14)
-    const knotMat = new THREE.MeshBasicMaterial({
-      color: 0x2563eb,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.14,
-    })
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat)
-    knotMesh.position.set(-5.2, -1.6, -2.5)
-    rootGroup.add(knotMesh)
+    const loader = new GLTFLoader()
+    loader.load(
+      '/models/robot.glb',
+      (gltf) => {
+        if (disposed) return
+        const model = gltf.scene
+        model.scale.setScalar(0.85)
+        model.position.set(0, -1.65, 0)
+        modelPivot.add(model)
+        loadedModel = model
 
-    // 3. Tertiary Octahedron (lower right)
-    const octGeo = new THREE.OctahedronGeometry(1.2, 0)
-    const octMat = new THREE.MeshBasicMaterial({
-      color: 0x0f766e,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.18,
-    })
-    const octMesh = new THREE.Mesh(octGeo, octMat)
-    octMesh.position.set(4.2, -3.4, -3.2)
-    rootGroup.add(octMesh)
-
-    // 4. Subtle floating 3D particles
-    const particleCount = 70
-    const positions = new Float32Array(particleCount * 3)
-    for (let i = 0; i < particleCount; i += 1) {
-      positions[i * 3] = (Math.random() - 0.5) * 20
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 14
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2
-    }
-    const particlesGeo = new THREE.BufferGeometry()
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const particlesMat = new THREE.PointsMaterial({
-      color: 0x0f766e,
-      size: 0.075,
-      transparent: true,
-      opacity: 0.35,
-    })
-    const particles = new THREE.Points(particlesGeo, particlesMat)
-    rootGroup.add(particles)
-
-    const applyThemePalette = (mode) => {
-      const isDark = mode === 'dark'
-      icoMat.color.setHex(isDark ? 0x2dd4bf : 0x0f766e)
-      icoMat.opacity = isDark ? 0.24 : 0.18
-      coreMat.color.setHex(isDark ? 0x2dd4bf : 0x14b8a6)
-      coreMat.opacity = isDark ? 0.08 : 0.07
-      ringMat.color.setHex(isDark ? 0x5eead4 : 0x0f766e)
-      ringMat.opacity = isDark ? 0.22 : 0.16
-      knotMat.color.setHex(isDark ? 0x60a5fa : 0x2563eb)
-      knotMat.opacity = isDark ? 0.16 : 0.12
-      octMat.color.setHex(isDark ? 0x2dd4bf : 0x0f766e)
-      octMat.opacity = isDark ? 0.2 : 0.14
-      particlesMat.color.setHex(isDark ? 0x5eead4 : 0x0f766e)
-      particlesMat.opacity = isDark ? 0.4 : 0.28
-    }
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(model)
+          const preferred =
+            gltf.animations.find((clip) => clip.name === 'Idle') ||
+            gltf.animations.find((clip) => clip.name === 'Walking') ||
+            gltf.animations[0]
+          const action = mixer.clipAction(preferred)
+          action.play()
+        }
+      },
+      undefined,
+      () => {
+        // Non-fatal if model fails to load
+      },
+    )
 
     let pointerX = 0
     let pointerY = 0
@@ -155,10 +112,17 @@ function FloatingBackground3D({ theme = 'light' }) {
       scrollFactor = window.scrollY / maxScroll
     }
 
+    const updatePlacement = () => {
+      const isMobile = window.innerWidth < 768
+      modelPivot.position.x = isMobile ? 0 : 3.25
+      modelPivot.scale.setScalar(isMobile ? 0.72 : 1)
+    }
+
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight
       camera.updateProjectionMatrix()
       renderer.setSize(window.innerWidth, window.innerHeight)
+      updatePlacement()
     }
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
@@ -170,32 +134,24 @@ function FloatingBackground3D({ theme = 'light' }) {
     let rafId = 0
 
     const renderFrame = () => {
-      const t = clock.getElapsedTime()
-      applyThemePalette(themeRef.current)
+      const delta = Math.min(clock.getDelta(), 0.05)
+      const elapsed = clock.elapsedTime
 
-      // Smoothly interpolate root group toward pointer parallax
-      rootGroup.rotation.y += (pointerX * 0.12 - rootGroup.rotation.y) * 0.04
-      rootGroup.rotation.x += (-pointerY * 0.08 - rootGroup.rotation.x) * 0.04
+      const isDark = themeRef.current === 'dark'
+      rimLight.color.setHex(isDark ? 0x2dd4bf : 0x0f766e)
+      rimLight.intensity = isDark ? 1.8 : 1.1
+      renderer.toneMappingExposure = isDark ? 1.15 : 1.0
 
-      // Primary icosahedron float & spin
-      primaryGroup.position.y = 1.8 + Math.sin(t * 0.7) * 0.35 - scrollFactor * 1.4
-      icoMesh.rotation.x = t * 0.16 + scrollFactor * 1.6
-      icoMesh.rotation.y = t * 0.22
-      coreMesh.rotation.y = -t * 0.28
-      ringMesh.rotation.z = t * 0.14
+      if (mixer && !reducedMotion) {
+        mixer.update(delta)
+      }
 
-      // Secondary torus knot float & spin
-      knotMesh.position.y = -1.6 + Math.cos(t * 0.55) * 0.4 + scrollFactor * 1.8
-      knotMesh.rotation.x = t * 0.12 + scrollFactor * 1.2
-      knotMesh.rotation.y = -t * 0.18
-
-      // Tertiary octahedron
-      octMesh.position.y = -3.4 + Math.sin(t * 0.8 + 1.4) * 0.3 + scrollFactor * 2.2
-      octMesh.rotation.x = -t * 0.2
-      octMesh.rotation.z = t * 0.15
-
-      // Gentle particle drift
-      particles.rotation.y = t * 0.03 + scrollFactor * 0.4
+      // Smooth floating, scroll drift, and pointer look-at
+      const targetRotY = -0.38 + pointerX * 0.35 + scrollFactor * Math.PI * 0.85
+      const targetRotX = pointerY * 0.14
+      modelPivot.rotation.y += (targetRotY - modelPivot.rotation.y) * 0.05
+      modelPivot.rotation.x += (targetRotX - modelPivot.rotation.x) * 0.05
+      modelPivot.position.y = Math.sin(elapsed * 1.1) * 0.22 - scrollFactor * 0.45
 
       renderer.render(scene, camera)
 
@@ -204,27 +160,31 @@ function FloatingBackground3D({ theme = 'light' }) {
       }
     }
 
+    updatePlacement()
     handleScroll()
     renderFrame()
 
     return () => {
+      disposed = true
       if (rafId) window.cancelAnimationFrame(rafId)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleResize)
 
-      icoGeo.dispose()
-      icoMat.dispose()
-      coreGeo.dispose()
-      coreMat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
-      knotGeo.dispose()
-      knotMat.dispose()
-      octGeo.dispose()
-      octMat.dispose()
-      particlesGeo.dispose()
-      particlesMat.dispose()
+      if (loadedModel) {
+        loadedModel.traverse((child) => {
+          if (child.isMesh) {
+            child.geometry?.dispose()
+            if (Array.isArray(child.material)) {
+              child.material.forEach((m) => m.dispose())
+            } else {
+              child.material?.dispose()
+            }
+          }
+        })
+      }
+      envTexture.dispose()
+      pmremGenerator.dispose()
       renderer.dispose()
 
       if (renderer.domElement.parentNode === container) {
