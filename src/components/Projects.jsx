@@ -101,7 +101,7 @@ const apkProjects = [
     githubUrl: 'https://github.com/salman-anik/ewuee',
     extraAction: {
       label: 'APK',
-      url: 'https://github.com/salman-anik/ewuee/releases/latest/download/ewuee.apk',
+      url: 'https://ewuee.vercel.app/ewuee.apk',
     },
   },
 ]
