@@ -1,4 +1,4 @@
-import { BookOpen, Building2, Database, Feather, Globe, HeartPulse, Plane, Rocket, Smartphone } from 'lucide-react'
+import { BookOpen, Building2, Database, Feather, HeartPulse, Plane, Rocket, Smartphone } from 'lucide-react'
 import FeaturedProjectCard from './FeaturedProjectCard'
 
 const apkProjects = [
@@ -180,33 +180,6 @@ const threeDProjects = [
   },
 ]
 
-const websiteProjects = [
-  {
-    id: 'abu-saleh-junnun',
-    kicker: '01 / PERSONAL PORTFOLIO WEBSITE',
-    title: 'Advocate Abu Saleh Junnun',
-    tagline: 'Responsive legal portfolio website for Dhaka Bar Association advocate.',
-    description:
-      'A clean, responsive personal portfolio website built for Advocate Abu Saleh Junnun featuring practice areas, legal experience, dark/light mode, and structured SEO metadata.',
-    statusLabel: 'Live Website',
-    tags: ['Web', 'Responsive UI', 'SEO'],
-    icon: Globe,
-    highlights: [
-      'Dedicated sections for legal practice areas, court experience, and client contact',
-      'Dark and light theme toggle with mobile-responsive layout',
-      'Configured with Open Graph and structured SEO metadata',
-    ],
-    stats: [
-      { value: 'Dhaka Bar', label: 'Legal Practice' },
-      { value: 'Dark/Light', label: 'Theme Mode' },
-      { value: 'SEO', label: 'Metadata Ready' },
-      { value: 'Vercel', label: 'Live Hosting' },
-    ],
-    liveUrl: 'https://abu-saleh-junnun.vercel.app/',
-    liveLabel: 'Visit Website',
-  },
-]
-
 const dataCollectionProjects = [
   {
     id: 'bangladesh-public-database',
@@ -301,25 +274,9 @@ function Projects() {
         </div>
       </section>
 
-      <section className="section-shell section" id="websites">
-        <div className="section-heading reveal">
-          <p className="eyebrow">06 / WEBSITES</p>
-          <h2>Websites</h2>
-          <p className="section-intro">
-            Production web experiences designed and deployed on Vercel.
-          </p>
-        </div>
-
-        <div className="projects-bento-grid">
-          {websiteProjects.map((project) => (
-            <FeaturedProjectCard key={project.id} {...project} />
-          ))}
-        </div>
-      </section>
-
       <section className="section-shell section" id="data-collection">
         <div className="section-heading reveal">
-          <p className="eyebrow">07 / DATA &amp; DRIVE COLLECTIONS</p>
+          <p className="eyebrow">06 / DATA &amp; DRIVE COLLECTIONS</p>
           <h2>Data Collection Projects</h2>
           <p className="section-intro">
             Large-scale open datasets and curated digital archives synced with Google Drive for research and AI/ML.

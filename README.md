@@ -201,20 +201,6 @@ An open-world 3D space exploration game built with **Three.js**, **React 19**, *
 
 ---
 
-## 🌐 Websites
-
-### 1. ⚖️ Advocate Abu Saleh Junnun — Personal Portfolio Website
-
-<div align="center">
-
-[![Live Website](https://img.shields.io/badge/Live_Website-abu--saleh--junnun.vercel.app-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://abu-saleh-junnun.vercel.app/)
-
-</div>
-
-A responsive personal portfolio website for **Advocate Abu Saleh Junnun** (Dhaka Bar Association) featuring legal practice areas, court experience, dark/light mode, and SEO metadata.
-
----
-
 ## 🗂️ Data Collection Projects
 
 ### 1. 🗄️ [Bangladesh Biggest Public Database](https://github.com/salman-anik/Bangladesh-Biggest-Public-Database) — Open-Source Public Data Infrastructure
