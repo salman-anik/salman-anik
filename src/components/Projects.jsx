@@ -77,7 +77,7 @@ const apkProjects = [
     tagline: '3D campus explorer & Wi-Fi fingerprint indoor navigation for East West University.',
     description:
       'A Capacitor Android app and Three.js 3D indoor navigator for East West University featuring multi-floor room search, From–To turn-by-turn routing, Wi-Fi fingerprint indoor localization, and Day/Sunset/Night campus views.',
-    statusLabel: 'Android APK',
+    statusLabel: 'Web & APK',
     tags: ['Three.js', 'Capacitor', 'Firebase'],
     icon: Navigation,
     images: [
@@ -96,6 +96,13 @@ const apkProjects = [
       { value: 'Multi-Floor', label: 'Room Cutaways' },
       { value: 'Android', label: 'Capacitor APK' },
     ],
+    liveUrl: 'https://ewuee.vercel.app/',
+    liveLabel: 'Launch Web',
+    githubUrl: 'https://github.com/salman-anik/ewuee',
+    extraAction: {
+      label: 'APK',
+      url: 'https://github.com/salman-anik/ewuee/releases/latest/download/ewuee.apk',
+    },
   },
 ]
 
