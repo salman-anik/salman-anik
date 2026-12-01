@@ -1,154 +1,176 @@
-import { BrainCircuit, Code2, Cpu, Database, Layers, Smartphone, Sparkles, Terminal } from 'lucide-react'
+import { useState } from 'react'
+import { BrainCircuit, Code2, Database, Layers, Smartphone, Terminal } from 'lucide-react'
 
-const skillRows = [
+const skillGroups = [
   {
-    label: 'Languages, Frontend & Mobile',
-    direction: 'left',
-    duration: '46s',
+    id: 'frontend',
+    kicker: '01 / CLIENT & MOBILE',
+    title: 'Languages, Frontend & Mobile',
     icon: Code2,
-    items: [
-      'Python',
-      'JavaScript',
-      'TypeScript',
-      'C',
-      'Java',
-      'HTML5',
-      'CSS3',
-      'React',
-      'Next.js',
-      'Vite',
-      'Tailwind CSS',
-      'CSS Modules',
-      'Redux Toolkit',
-      'React Native',
-      'Expo',
-      'Flutter',
-      'Android Studio',
-      'Google Play Console',
-      'Google Fonts',
+    summary: 'Cross-platform mobile apps, 3D WebGL interfaces, and responsive web UI.',
+    subgroups: [
+      {
+        name: 'Languages',
+        items: ['Python', 'JavaScript', 'TypeScript', 'C', 'Java', 'HTML5', 'CSS3'],
+      },
+      {
+        name: 'Web & Styling',
+        items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'CSS Modules', 'Redux Toolkit', 'Google Fonts'],
+      },
+      {
+        name: 'Mobile & Publishing',
+        items: ['React Native', 'Expo', 'Flutter', 'Android Studio', 'Google Play Console'],
+      },
     ],
   },
   {
-    label: 'Backend, APIs, CS Core & Databases',
-    direction: 'right',
-    duration: '50s',
+    id: 'backend',
+    kicker: '02 / SYSTEMS & STORAGE',
+    title: 'Backend, APIs, CS Core & Databases',
     icon: Database,
-    items: [
-      'Node.js',
-      'Express.js',
-      'Python backend',
-      'FastAPI',
-      'Django',
-      'Flask',
-      'Laravel',
-      'REST API',
-      'WebSockets',
-      'HTTP / HTTPS',
-      'JSON',
-      'SQL',
-      'MySQL',
-      'PostgreSQL',
-      'SQLite',
-      'MongoDB',
-      'Firebase',
-      'Data Structures & Algorithms',
-      'Object-Oriented Programming',
+    summary: 'REST & real-time services, relational/NoSQL data modeling, and CS fundamentals.',
+    subgroups: [
+      {
+        name: 'Backend & Frameworks',
+        items: ['Node.js', 'Express.js', 'Python backend', 'FastAPI', 'Django', 'Flask', 'Laravel'],
+      },
+      {
+        name: 'Protocols & CS Core',
+        items: ['REST API', 'WebSockets', 'HTTP / HTTPS', 'JSON', 'Data Structures & Algorithms', 'Object-Oriented Programming'],
+      },
+      {
+        name: 'Databases',
+        items: ['SQL', 'MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Firebase'],
+      },
     ],
   },
   {
-    label: 'AI, Data Science, Cloud & Tooling',
-    direction: 'left',
-    duration: '44s',
+    id: 'ai',
+    kicker: '03 / INTELLIGENCE & OPS',
+    title: 'AI, Data Science, Cloud & Tooling',
     icon: BrainCircuit,
-    items: [
-      'AI agents & tool calling',
-      'OpenAI / Gemini / Anthropic APIs',
-      'MCP',
-      'Ollama',
-      'NumPy',
-      'Pandas',
-      'Scikit-learn',
-      'Matplotlib',
-      'Jupyter Notebook / Lab',
-      'Kaggle',
-      'Excel',
-      'Git',
-      'GitHub',
-      'Linux / Ubuntu',
-      'Vercel',
-      'GitHub Pages',
-      'Figma',
-      'Canva',
+    summary: 'Agentic workflows, ML pipelines, data analysis, and cloud deployment.',
+    subgroups: [
+      {
+        name: 'AI & Agents',
+        items: ['AI agents & tool calling', 'OpenAI / Gemini / Anthropic APIs', 'MCP', 'Ollama'],
+      },
+      {
+        name: 'Data Science & ML',
+        items: ['NumPy', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Jupyter Notebook / Lab', 'Kaggle', 'Excel'],
+      },
+      {
+        name: 'DevOps & Design',
+        items: ['Git', 'GitHub', 'Linux / Ubuntu', 'Vercel', 'GitHub Pages', 'Figma', 'Canva'],
+      },
     ],
   },
 ]
 
-const rowIcons = [Layers, Terminal, Cpu]
+const totalSkills = skillGroups.reduce(
+  (sum, group) => sum + group.subgroups.reduce((s, sub) => s + sub.items.length, 0),
+  0,
+)
 
 function Skills() {
+  const [activeFilter, setActiveFilter] = useState('all')
+
+  const visibleGroups =
+    activeFilter === 'all'
+      ? skillGroups
+      : skillGroups.filter((group) => group.id === activeFilter)
+
   return (
     <section className="section-shell section" id="skills">
       <div className="section-heading reveal">
         <p className="eyebrow">03 / SKILLS</p>
         <h2>What I Work With</h2>
         <p className="section-intro">
-          56 technologies across AI &amp; agents, Data Science, full-stack web, mobile apps, databases, and deployment.
+          {totalSkills} technologies across AI &amp; agents, Data Science, full-stack web, mobile apps, databases, and deployment.
         </p>
       </div>
 
-      <div className="skills-marquee-shell reveal">
-        <div className="skills-marquee-header">
-          <span className="flagship-status-badge anapharm-badge">
-            <span className="flagship-pulse-dot anapharm-pulse" aria-hidden="true" />
-            56 Completed Skills
-          </span>
-          <span className="skills-marquee-hint">
-            <Sparkles size={14} aria-hidden="true" /> Hover any row to pause
-          </span>
-        </div>
+      <div className="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by domain">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeFilter === 'all'}
+          className={`skills-filter-tab ${activeFilter === 'all' ? 'is-active' : ''}`}
+          onClick={() => setActiveFilter('all')}
+        >
+          <Layers size={14} aria-hidden="true" />
+          <span>All Domains</span>
+          <span className="skills-filter-count">{totalSkills}</span>
+        </button>
+        {skillGroups.map((group) => {
+          const Icon = group.icon
+          const count = group.subgroups.reduce((s, sub) => s + sub.items.length, 0)
+          return (
+            <button
+              key={group.id}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === group.id}
+              className={`skills-filter-tab ${activeFilter === group.id ? 'is-active' : ''}`}
+              onClick={() => setActiveFilter(group.id)}
+            >
+              <Icon size={14} aria-hidden="true" />
+              <span>{group.title.split(',')[0]}</span>
+              <span className="skills-filter-count">{count}</span>
+            </button>
+          )
+        })}
+      </div>
 
-        <div className="skills-marquee-rows">
-          {skillRows.map((row, idx) => {
-            const RowIcon = row.icon || rowIcons[idx % rowIcons.length]
-            return (
-              <div className="skills-marquee-group" key={row.label}>
-                <div className="skills-row-label">
-                  <RowIcon size={14} aria-hidden="true" />
-                  <span>{row.label}</span>
-                </div>
-                <div className="skills-marquee-viewport">
-                  <div
-                    className={`skills-marquee-track ${row.direction === 'right' ? 'is-reverse' : ''}`}
-                    style={{ '--marquee-duration': row.duration }}
-                  >
-                    {[0, 1].map((dup) => (
-                      <div className="skills-marquee-set" aria-hidden={dup === 1} key={dup}>
-                        {row.items.map((name) => (
-                          <span className="skill-pill" key={`${dup}-${name}`}>
-                            <span className="skill-pill-dot" aria-hidden="true" />
-                            <span>{name}</span>
-                          </span>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
+      <div className={`skills-bento-grid ${activeFilter !== 'all' ? 'is-single' : ''}`}>
+        {visibleGroups.map((group) => {
+          const GroupIcon = group.icon
+          const count = group.subgroups.reduce((s, sub) => s + sub.items.length, 0)
+          return (
+            <article className="skills-bento-card reveal" key={group.id}>
+              <div className="skills-bento-top">
+                <span className="project-kicker-pill">{group.kicker}</span>
+                <div className="skills-bento-badge-row">
+                  <span className="skills-count-badge">{count} skills</span>
+                  <span className="project-icon-badge" aria-hidden="true">
+                    <GroupIcon size={16} />
+                  </span>
                 </div>
               </div>
-            )
-          })}
-        </div>
 
-        <div className="skills-summary-bar">
-          <span>
-            <Smartphone size={14} aria-hidden="true" /> Mobile &amp; Web
-          </span>
-          <span>
-            <BrainCircuit size={14} aria-hidden="true" /> AI Agents &amp; MCP
-          </span>
-          <span>
-            <Database size={14} aria-hidden="true" /> SQL, NoSQL &amp; Data Science
-          </span>
-        </div>
+              <h3 className="skills-bento-title">{group.title}</h3>
+              <p className="skills-bento-summary">{group.summary}</p>
+
+              <div className="skills-subgroups">
+                {group.subgroups.map((sub) => (
+                  <div className="skills-subgroup" key={sub.name}>
+                    <div className="skills-subgroup-label">{sub.name}</div>
+                    <div className="skills-chip-wrap">
+                      {sub.items.map((item) => (
+                        <span className="skill-chip" key={item}>
+                          <span className="skill-chip-dot" aria-hidden="true" />
+                          <span>{item}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </article>
+          )
+        })}
+      </div>
+
+      <div className="skills-focus-strip reveal">
+        <span>
+          <Smartphone size={14} aria-hidden="true" /> Mobile &amp; Web Engineering
+        </span>
+        <span>
+          <BrainCircuit size={14} aria-hidden="true" /> AI Agents &amp; MCP
+        </span>
+        <span>
+          <Terminal size={14} aria-hidden="true" /> SQL, NoSQL &amp; Data Science
+        </span>
       </div>
     </section>
   )
