@@ -155,13 +155,15 @@ const threeDProjects = [
   {
     id: 'finit',
     kicker: '04 / 3D PROCEDURAL SPACE EXPLORER',
-    title: 'Infinite Cosmos (Finit)',
+    title: 'Finit',
     tagline: 'Open-world 3D space exploration game through a procedurally generated universe.',
     description:
-      'An open-world Three.js and React 19 space flight experience where you pilot a futuristic spacecraft across an endless procedurally generated cosmos of planets, solar systems, nebulae, and galaxies.',
+      'An open-world Three.js and React 19 space flight game where you pilot a futuristic spacecraft across an endless procedurally generated cosmos of planets, solar systems, nebulae, and galaxies.',
     statusLabel: '3D WebGL',
     tags: ['Three.js', 'React 19', 'Gemini API'],
     icon: Rocket,
+    image: '/projects/finit.png',
+    imageAlt: 'Finit 3D space exploration gameplay piloting a spacecraft through planets and nebulae',
     highlights: [
       'Endless procedurally generated universe with planets, solar systems, nebulae, and galaxies',
       'Real-time 3D spacecraft flight engine built with Three.js and TypeScript',

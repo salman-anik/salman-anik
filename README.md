@@ -182,13 +182,17 @@ An interactive 3D architectural campus model of **East West University (EWU)** i
 * 📐 **3D Exterior, Floor Cutaway & X-Ray Modes:** Inspect every level from **B2 to 9F** with clickable building and room badges.
 * 🎓 **Detailed Interiors & GLB Export:** Features the Manzur Elahi Auditorium, CSE labs, library, classrooms, dynamic lighting presets, and one-click `.glb` 3D model export.
 
-### 4. 🚀 Infinite Cosmos (Finit) — 3D Procedural Space Exploration Game
+### 4. 🚀 Finit — 3D Procedural Space Exploration Game
 
 <div align="center">
 
 [![Live Web App](https://img.shields.io/badge/Live_App-finit--steel.vercel.app-312e81?style=for-the-badge&logo=vercel&logoColor=white)](https://finit-steel.vercel.app/)
 
 </div>
+
+<p align="center">
+  <img src="public/projects/finit.png" width="85%" alt="Finit 3D Space Exploration Gameplay" />
+</p>
 
 An open-world 3D space exploration game built with **Three.js**, **React 19**, **TypeScript**, and **Gemini API**:
 * 🌌 **Endless Procedural Universe:** Pilot a futuristic spacecraft through procedurally generated planets, solar systems, nebulae, and galaxies.
