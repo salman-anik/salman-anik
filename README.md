@@ -134,6 +134,21 @@ A standalone **React Native & Expo** Android reader app engineered to carry **29
 
 ---
 
+### 3. 🧭 Ewuee — 3D Campus Explorer & Indoor Navigation (Android APK)
+
+<p align="center">
+  <img src="public/projects/ewuee-day.jpg" width="31%" alt="Ewuee 3D Sunset Campus View" />
+  <img src="public/projects/ewuee-floor.jpg" width="31%" alt="Ewuee 2F Floor Cutaway View" />
+  <img src="public/projects/ewuee-night.jpg" width="31%" alt="Ewuee 3D Night Campus View" />
+</p>
+
+An Android **Capacitor**, **React 19**, **Three.js**, and **Firebase** 3D indoor navigation app for **East West University**:
+* 🏢 **3D Campus & Multi-Floor Cutaways:** Explore campus blocks and inspect individual floors (`2F`, etc.) with room-level labels and search (`102`, `Library`, etc.).
+* 🧭 **From–To Indoor Routing & Wi-Fi Localization:** Turn-by-turn campus navigation paired with Wi-Fi fingerprint indoor positioning.
+* 🌅 **Dynamic Day / Sunset / Night Modes:** Real-time sky lighting and native Android APK packaging.
+
+---
+
 ## 🧊 3D Models & Interactive WebGL
 
 ### 1. ✈️ Frustration — Supersonic 3D Fighter Jet & EWU Campus Simulator

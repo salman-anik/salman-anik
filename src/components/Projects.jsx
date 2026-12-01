@@ -1,4 +1,4 @@
-import { BookOpen, Building2, Database, Feather, HeartPulse, Plane, Rocket, Smartphone } from 'lucide-react'
+import { BookOpen, Building2, Database, Feather, HeartPulse, Navigation, Plane, Rocket, Smartphone } from 'lucide-react'
 import FeaturedProjectCard from './FeaturedProjectCard'
 
 const apkProjects = [
@@ -69,6 +69,33 @@ const apkProjects = [
       label: 'APK',
       url: 'https://github.com/salman-anik/AnaBook/releases/latest/download/AnaBook.apk',
     },
+  },
+  {
+    id: 'ewuee',
+    kicker: '03 / ANDROID APK & 3D INDOOR NAV',
+    title: 'Ewuee',
+    tagline: '3D campus explorer & Wi-Fi fingerprint indoor navigation for East West University.',
+    description:
+      'A Capacitor Android app and Three.js 3D indoor navigator for East West University featuring multi-floor room search, From–To turn-by-turn routing, Wi-Fi fingerprint indoor localization, and Day/Sunset/Night campus views.',
+    statusLabel: 'Android APK',
+    tags: ['Three.js', 'Capacitor', 'Firebase'],
+    icon: Navigation,
+    images: [
+      { src: '/projects/ewuee-day.jpg', alt: 'Ewuee 3D East West University campus exterior at sunset with room search and navigation' },
+      { src: '/projects/ewuee-floor.jpg', alt: 'Ewuee 2F multi-floor cutaway view showing detailed EWU rooms and courtyard' },
+      { src: '/projects/ewuee-night.jpg', alt: 'Ewuee 3D campus night mode with starry sky and lighting' },
+    ],
+    highlights: [
+      'Interactive 3D EWU campus with multi-floor cutaway views (All / 1F–9F) and room-level search',
+      'From–To indoor routing and Wi-Fi fingerprint localization backed by Firebase Firestore',
+      'Dynamic Sunset & Night sky modes packaged as a native Android APK via Capacitor',
+    ],
+    stats: [
+      { value: '3D Nav', label: 'Indoor Routing' },
+      { value: 'Wi-Fi', label: 'Localization' },
+      { value: 'Multi-Floor', label: 'Room Cutaways' },
+      { value: 'Android', label: 'Capacitor APK' },
+    ],
   },
 ]
 
