@@ -30,10 +30,9 @@ const apkProjects = [
     ],
     liveUrl: 'https://anapharm.vercel.app/',
     liveLabel: 'Launch App',
-    githubUrl: 'https://github.com/salman-anik/AnaPharm',
     extraAction: {
       label: 'APK',
-      url: 'https://github.com/salman-anik/AnaPharm/releases',
+      url: 'https://anapharm.vercel.app/AnaPharm.apk',
     },
   },
   {
@@ -64,10 +63,9 @@ const apkProjects = [
     ],
     liveUrl: 'https://anabook-bd.vercel.app/',
     liveLabel: 'Launch Web',
-    githubUrl: 'https://github.com/salman-anik/AnaBook',
     extraAction: {
       label: 'APK',
-      url: 'https://github.com/salman-anik/AnaBook/releases/latest/download/AnaBook.apk',
+      url: 'https://anabook-web.vercel.app/AnaBook.apk',
     },
   },
   {
@@ -98,7 +96,6 @@ const apkProjects = [
     ],
     liveUrl: 'https://ewuee.vercel.app/',
     liveLabel: 'Launch Web',
-    githubUrl: 'https://github.com/salman-anik/ewuee',
     extraAction: {
       label: 'APK',
       url: 'https://ewuee.vercel.app/ewuee.apk',

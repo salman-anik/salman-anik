@@ -87,13 +87,12 @@ Python
 
 ## 📱 Android Apps (APK & Web Portals)
 
-### 1. 🫀 [AnaPharm](https://github.com/salman-anik/AnaPharm) — 3D Human Anatomy & Bangladesh Medicine Database
+### 1. 🫀 [AnaPharm](https://anapharm.vercel.app/) — 3D Human Anatomy & Bangladesh Medicine Database
 
 <div align="center">
 
 [![Live Web App](https://img.shields.io/badge/Live_App-anapharm.vercel.app-24634d?style=for-the-badge&logo=vercel&logoColor=white)](https://anapharm.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-salman--anik%2FAnaPharm-181717?style=for-the-badge&logo=github)](https://github.com/salman-anik/AnaPharm)
-[![Releases](https://img.shields.io/badge/Download_APK-Release_v3.5-teal?style=for-the-badge&logo=android)](https://github.com/salman-anik/AnaPharm/releases)
+[![Releases](https://img.shields.io/badge/Download_APK-Release_v3.5-teal?style=for-the-badge&logo=android)](https://anapharm.vercel.app/AnaPharm.apk)
 
 </div>
 
@@ -111,13 +110,12 @@ An interactive 3D human anatomy and pharmaceutical reference application combini
 
 ---
 
-### 2. 📱 [AnaBook](https://github.com/salman-anik/AnaBook) — Offline-First Android eBook Reader
+### 2. 📱 [AnaBook](https://anabook-bd.vercel.app/) — Offline-First Android eBook Reader
 
 <div align="center">
 
 [![Live Web App](https://img.shields.io/badge/Live_Portal-anabook--bd.vercel.app-0F1115?style=for-the-badge&logo=vercel&logoColor=white)](https://anabook-bd.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-salman--anik%2FAnaBook-181717?style=for-the-badge&logo=github)](https://github.com/salman-anik/AnaBook)
-[![Download APK](https://img.shields.io/badge/Download_APK-Release_v1.1.4-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/salman-anik/AnaBook/releases/latest/download/AnaBook.apk)
+[![Download APK](https://img.shields.io/badge/Download_APK-Release_v1.1.4-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://anabook-web.vercel.app/AnaBook.apk)
 
 </div>
 

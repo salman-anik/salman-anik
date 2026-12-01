@@ -26,8 +26,7 @@ const highlights = [
 
 function AnaPharmProject() {
   const webAppUrl = 'https://anapharm.vercel.app/'
-  const githubUrl = 'https://github.com/salman-anik/AnaPharm'
-  const apkReleaseUrl = 'https://github.com/salman-anik/AnaPharm/releases'
+  const apkReleaseUrl = 'https://anapharm.vercel.app/AnaPharm.apk'
 
   return (
     <article className="project-feature-card reveal" id="anapharm">
@@ -82,14 +81,6 @@ function AnaPharmProject() {
           rel="noreferrer"
         >
           Launch Web App <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-        <a
-          className="button button-outline"
-          href={githubUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Source Code <Github size={17} aria-hidden="true" />
         </a>
         <a
           className="button button-outline"
