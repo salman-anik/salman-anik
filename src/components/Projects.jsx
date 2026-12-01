@@ -1,4 +1,4 @@
-import { BookOpen, Building2, Database, Feather, HeartPulse, Plane, Smartphone } from 'lucide-react'
+import { BookOpen, Building2, Database, Feather, Globe, HeartPulse, Plane, Rocket, Smartphone } from 'lucide-react'
 import FeaturedProjectCard from './FeaturedProjectCard'
 
 const featuredProjects = [
@@ -150,23 +150,72 @@ const featuredProjects = [
     liveUrl: 'https://threedewu.vercel.app/',
     liveLabel: 'Explore 3D',
   },
+  {
+    id: 'ewu-website',
+    kicker: '06 / UNIVERSITY WEB & 3D CAMPUS',
+    title: 'EWU Website Redesign',
+    tagline: 'Multi-page East West University portal with an 8-building 3D campus navigator.',
+    description:
+      'A redesigned multi-page East West University web experience built with React, TypeScript, and React Three Fiber—featuring an interactive 8-building 3D campus navigator, Spring 2027 admission countdown, and 1,314 combined pages.',
+    statusLabel: 'Live Web App',
+    tags: ['React Three Fiber', 'TypeScript', 'Tailwind CSS'],
+    icon: Globe,
+    highlights: [
+      'Interactive 8-building 3D campus navigator integrated directly into the university portal',
+      'Spring 2027 admission countdown, academic departments, and multi-page navigation',
+      '1,314 combined pages structured with React Router and responsive Tailwind UI',
+    ],
+    stats: [
+      { value: '8 Buildings', label: '3D Campus Map' },
+      { value: '1,314', label: 'Combined Pages' },
+      { value: 'Spring 2027', label: 'Admission Timer' },
+      { value: '3D WebGL', label: 'R3F Navigator' },
+    ],
+    liveUrl: 'https://ewu-website-pi.vercel.app/',
+    liveLabel: 'Visit Site',
+    githubUrl: 'https://github.com/salman-anik/ewu-website',
+  },
+  {
+    id: 'finit',
+    kicker: '07 / 3D PROCEDURAL SPACE EXPLORER',
+    title: 'Infinite Cosmos (Finit)',
+    tagline: 'Open-world 3D space exploration game through a procedurally generated universe.',
+    description:
+      'An open-world Three.js and React 19 space flight experience where you pilot a futuristic spacecraft across an endless procedurally generated cosmos of planets, solar systems, nebulae, and galaxies.',
+    statusLabel: 'Live Web App',
+    tags: ['Three.js', 'React 19', 'Gemini API'],
+    icon: Rocket,
+    highlights: [
+      'Endless procedurally generated universe with planets, solar systems, nebulae, and galaxies',
+      'Real-time 3D spacecraft flight engine built with Three.js and TypeScript',
+      'Server-side Gemini API integration with Express and smooth Motion animations',
+    ],
+    stats: [
+      { value: 'Infinite', label: 'Procedural Cosmos' },
+      { value: '3D WebGL', label: 'Three.js Engine' },
+      { value: 'Gemini AI', label: 'Server Integration' },
+      { value: 'React 19', label: 'Modern Stack' },
+    ],
+    liveUrl: 'https://finit-steel.vercel.app/',
+    liveLabel: 'Launch Cosmos',
+  },
 ]
 
 const dataCollectionProjects = [
   {
     id: 'bangladesh-public-database',
-    kicker: '01 / OPEN-SOURCE DATA INFRASTRUCTURE',
+    kicker: '01 / OPEN-SOURCE DATA COLLECTION',
     title: 'Bangladesh Biggest Public Database',
-    tagline: 'Structured national datasets in JSON, CSV, and GeoJSON.',
+    tagline: 'Structured national datasets in JSON, CSV, and GeoJSON synced with Google Drive.',
     description:
       'Centralizes fragmented civic, health, geographic, banking, educational, legal, and transport records across Bangladesh into clean, AI/ML-ready open datasets.',
-    statusLabel: 'Active Open Data',
-    tags: ['JSON / CSV', 'GeoJSON', 'Next.js'],
+    statusLabel: 'Drive Collection',
+    tags: ['JSON / CSV', 'GeoJSON', 'Google Drive'],
     icon: Database,
     highlights: [
       'All 8 divisions, 64 districts, 495+ upazilas, unions, and postal codes',
       '22+ MB medicine registry, 40,000+ schools with EIIN, hospitals, and bank routing',
-      'Bangladesh Constitution, Penal Code, CrPC, railway routes, and emergency contacts',
+      'Bangladesh Constitution, Penal Code, CrPC, railway routes, and 2.33 TB Google Drive mirror',
     ],
     stats: [
       { value: '22', label: 'Dataset Domains' },
@@ -174,8 +223,6 @@ const dataCollectionProjects = [
       { value: '2.33 TB', label: 'Drive Mirror' },
       { value: 'MIT', label: 'Open License' },
     ],
-    liveUrl: 'https://bangladesh-biggest-public-database.vercel.app/',
-    liveLabel: 'Explore Data',
     githubUrl: 'https://github.com/salman-anik/Bangladesh-Biggest-Public-Database',
     extraAction: {
       label: 'Google Drive',
@@ -185,18 +232,18 @@ const dataCollectionProjects = [
   },
   {
     id: 'ebook-library',
-    kicker: '02 / OPEN-ACCESS DIGITAL LIBRARY',
+    kicker: '02 / OPEN-ACCESS DIGITAL COLLECTION',
     title: 'Bangladesh Biggest eBook Library',
-    tagline: '29,178+ verified Bangla, English & NCTB books mirrored with Google Drive.',
+    tagline: '29,178+ verified Bangla, English & NCTB books synced with Google Drive.',
     description:
-      'An open-access Next.js digital library & 319.4 GB Google Drive archive indexing NCTB textbooks (Class 1–12), Tafsir, Hadith, classic Bangla literature, and 19,254+ Series & Collections shortcut links.',
-    statusLabel: 'Live Library',
-    tags: ['Next.js', '29,178+ Books', 'Google Drive'],
+      'An open-access 319.4 GB Google Drive archive & GitHub catalog indexing NCTB textbooks (Class 1–12), Tafsir, Hadith, classic Bangla literature, and 19,254+ Series & Collections shortcut links.',
+    statusLabel: 'Drive Collection',
+    tags: ['29,178+ Books', 'PDF / EPUB', 'Google Drive'],
     icon: BookOpen,
     highlights: [
       '29,178+ verified PDF/EPUB books across Bangla, English, Islamic & Class 1–12 NCTB textbooks',
       'Automated Google Drive shortcut sync exposing 19,254+ Series & Collections links without duplication',
-      'Fast client-side search, cover previews, and 1-click Series filtering deployed on Vercel & GitHub Pages',
+      'Structured JSON catalog powering offline mobile reading in AnaBook via Google Drive',
     ],
     stats: [
       { value: '29,178+', label: 'Verified Books' },
@@ -204,8 +251,6 @@ const dataCollectionProjects = [
       { value: '19,254+', label: 'Series Links' },
       { value: 'Class 1–12', label: 'NCTB Textbooks' },
     ],
-    liveUrl: 'https://anabook-bd.vercel.app/library',
-    liveLabel: 'Visit Library',
     githubUrl: 'https://github.com/salman-anik/Bangladesh-Biggest-eBook-Library',
     extraAction: {
       label: 'Google Drive',
@@ -223,7 +268,7 @@ function Projects() {
           <p className="eyebrow">04 / FEATURED PROJECTS</p>
           <h2>Featured Projects</h2>
           <p className="section-intro">
-            Five flagship engineering, mobile, and 3D WebGL applications built and maintained on GitHub.
+            Seven flagship engineering, mobile, and 3D WebGL applications built and maintained on GitHub.
           </p>
         </div>
 

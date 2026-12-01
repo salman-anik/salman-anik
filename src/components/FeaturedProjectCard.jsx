@@ -107,14 +107,16 @@ function FeaturedProjectCard({
       </div>
 
       <div className="project-bento-actions">
-        <a
-          className="button button-dark anapharm-primary-btn project-btn-compact"
-          href={liveUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {liveLabel} <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+        {liveUrl && (
+          <a
+            className="button button-dark anapharm-primary-btn project-btn-compact"
+            href={liveUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {liveLabel} <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
         {githubUrl && (
           <a
             className="button button-outline project-btn-compact"

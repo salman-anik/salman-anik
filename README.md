@@ -182,6 +182,37 @@ An interactive 3D architectural campus model of **East West University (EWU)** i
 
 ---
 
+### 6. 🌐 [EWU Website Redesign](https://github.com/salman-anik/ewu-website) — East West University Portal & 3D Campus
+
+<div align="center">
+
+[![Live Web App](https://img.shields.io/badge/Live_Site-ewu--website--pi.vercel.app-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://ewu-website-pi.vercel.app/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-salman--anik%2Fewu--website-181717?style=for-the-badge&logo=github)](https://github.com/salman-anik/ewu-website)
+
+</div>
+
+A redesigned multi-page **East West University** web portal built with **React**, **TypeScript**, **React Three Fiber**, and **Tailwind CSS**:
+* 🏛️ **8-Building 3D Campus Navigator:** Interactive 3D campus explorer integrated directly into the university portal.
+* ⏳ **Spring 2027 Admission Countdown:** Live countdown, academic departments, and structured university information.
+* 📄 **1,314 Combined Pages:** Multi-page React Router architecture with responsive Tailwind UI.
+
+---
+
+### 7. 🚀 Infinite Cosmos (Finit) — 3D Procedural Space Exploration Game
+
+<div align="center">
+
+[![Live Web App](https://img.shields.io/badge/Live_App-finit--steel.vercel.app-312e81?style=for-the-badge&logo=vercel&logoColor=white)](https://finit-steel.vercel.app/)
+
+</div>
+
+An open-world 3D space exploration game built with **Three.js**, **React 19**, **TypeScript**, and **Gemini API**:
+* 🌌 **Endless Procedural Universe:** Pilot a futuristic spacecraft through procedurally generated planets, solar systems, nebulae, and galaxies.
+* 🛸 **Real-Time 3D Flight Engine:** Built with Three.js, Motion animations, and Tailwind CSS.
+* 🤖 **Server-Side Gemini AI:** Integrated with Express and `@google/genai` for dynamic cosmic experiences.
+
+---
+
 ## 🗂️ Data Collection Projects
 
 ### 1. 🗄️ [Bangladesh Biggest Public Database](https://github.com/salman-anik/Bangladesh-Biggest-Public-Database) — Open-Source Public Data Infrastructure
@@ -212,21 +243,19 @@ The largest open-source collection of structured Bangladesh public data, organiz
 
 ---
 
-### 2. 📚 [Bangladesh Biggest eBook Library](https://github.com/salman-anik/Bangladesh-Biggest-eBook-Library) — Open-Access Digital Library
+### 2. 📚 [Bangladesh Biggest eBook Library](https://github.com/salman-anik/Bangladesh-Biggest-eBook-Library) — Open-Access Digital Collection
 
 <div align="center">
 
-[![Live Web Library](https://img.shields.io/badge/Live_Library-anabook--bd.vercel.app%2Flibrary-2ea44f?style=for-the-badge&logo=vercel&logoColor=white)](https://anabook-bd.vercel.app/library)
 [![Google Drive](https://img.shields.io/badge/Google_Drive-319.4_GB_Archive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1fMsplDtUnpUhnNBJGKvYQ1sdZx0QVJWq)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Online_Portal-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://salman-anik.github.io/Bangladesh-Biggest-eBook-Library/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-salman--anik%2FBangladesh--Biggest--eBook--Library-181717?style=for-the-badge&logo=github)](https://github.com/salman-anik/Bangladesh-Biggest-eBook-Library)
 
 </div>
 
-An open-access Next.js digital library & **319.4 GB Google Drive archive** indexing **29,178+ verified eBooks** and **19,254+ Series & Collections shortcut links**:
+An open-access **319.4 GB Google Drive archive** & GitHub catalog indexing **29,178+ verified eBooks** and **19,254+ Series & Collections shortcut links**:
 * 📖 **NCTB Textbooks & Academic Series:** Complete Class 1 to Class 12 curriculum alongside Hadith, Tafsir, Seerah, and classic Bangla series.
-* 🤖 **Automated Drive Sync:** Python CI pipeline walking live Google Drive trees and publishing compact catalog updates for both the web portal and Android app.
-* 🌐 **Instant Web Access:** Mobile-responsive Next.js Explorer deployed on both Vercel and GitHub Pages for fast filtering and 1-click previews.
+* 🤖 **Automated Drive Sync:** Python CI pipeline walking live Google Drive trees and publishing compact catalog updates (`books.json`) for offline mobile reading in AnaBook.
+* 📂 **Direct Drive Collection:** Organized into 25+ categories with zero-duplication Google Drive shortcuts.
 
 ---
 
