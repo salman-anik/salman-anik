@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import FloatingBackground3D from './components/FloatingBackground3D'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -57,6 +58,7 @@ function App() {
 
   return (
     <>
+      <FloatingBackground3D theme={theme} />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
