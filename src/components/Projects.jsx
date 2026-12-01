@@ -1,64 +1,10 @@
 import { BookOpen, Building2, Database, Feather, Globe, HeartPulse, Plane, Rocket, Smartphone } from 'lucide-react'
 import FeaturedProjectCard from './FeaturedProjectCard'
 
-const featuredProjects = [
-  {
-    id: 'frustration',
-    kicker: '01 / 3D AERIAL STRIKE & CAMPUS SIM',
-    title: 'Frustration',
-    tagline: 'Supersonic 3D fighter jet aerial strike & East West University campus simulator.',
-    description:
-      'A high-performance React Three Fiber and Three.js 3D simulator featuring supersonic fighter jet flight with realistic aerodynamics, combat effects, dual-ring tactical HUD, and third-person EWU campus exploration.',
-    statusLabel: 'Live Web App',
-    tags: ['Three.js', 'React Three Fiber', 'TypeScript'],
-    icon: Plane,
-    image: '/projects/frustration.jpg',
-    imageAlt: 'Frustration 3D fighter jet flying over East West University campus in Aftabnagar',
-    highlights: [
-      'Supersonic vapor cones, shockwave burst, Mach diamonds, slipstream ribbons, and afterburner trails',
-      'Dual Jet flight & 3rd-person Walk modes across EWU buildings, main gate, and Aftabnagar cityscape',
-      'Dual-ring tactical combat HUD, interactive minimap radar, full Dhaka map modal, and realistic SFX audio',
-      '5 graphics presets, Day/Golden/Night lighting, dynamic weather, and mobile-optimized touch controls',
-    ],
-    stats: [
-      { value: 'Supersonic', label: 'Vapor Cones & Mach' },
-      { value: 'Dual HUD', label: 'Tactical Radar & Map' },
-      { value: 'Jet + Walk', label: 'Dual Sim Modes' },
-      { value: '5 Tiers', label: 'Graphics Quality' },
-    ],
-    liveUrl: 'https://frustration-omega.vercel.app/',
-    liveLabel: 'Launch Sim',
-  },
-  {
-    id: 'albartross-sa',
-    kicker: '02 / 3D PROCEDURAL WEBGL',
-    title: 'Albartross SA',
-    tagline: 'Procedural 3D flight over islands, misty rivers, and open sea.',
-    description:
-      'A Three.js and Next.js WebGL flight world where you glide as an albatross alongside a glowing pink companion bird through dynamic weather and day/night cycles.',
-    statusLabel: 'Live Web App',
-    tags: ['Three.js', 'Next.js', 'WebGL'],
-    icon: Feather,
-    image: '/projects/albartross.jpg',
-    imageAlt: 'Albartross SA two birds flying together over a flower island',
-    highlights: [
-      'Infinite streaming islands, waterfalls, coastal foam, and stone monoliths',
-      'Pink companion bird with roaming AI, Fly Together mode, and explore-together guidance',
-      'Day/night sky, mist, rain, snow, sea ice floes, rotating mini-map, and mobile PWA',
-    ],
-    stats: [
-      { value: '3D WebGL', label: 'Three.js Shaders' },
-      { value: 'Companion', label: 'Partner Bird AI' },
-      { value: 'Dynamic', label: 'Weather & Sky' },
-      { value: 'Mobile PWA', label: 'Touch & Fullscreen' },
-    ],
-    liveUrl: 'https://albartross-sa.vercel.app/',
-    liveLabel: 'Fly Live',
-    githubUrl: 'https://github.com/salman-anik/Albartross-SA',
-  },
+const apkProjects = [
   {
     id: 'anapharm',
-    kicker: '03 / 3D HEALTHCARE & PHARMACOLOGY',
+    kicker: '01 / ANDROID APK & 3D HEALTHCARE',
     title: 'AnaPharm',
     tagline: '3D Human Anatomy & Bangladesh Medicine Database.',
     description:
@@ -92,7 +38,7 @@ const featuredProjects = [
   },
   {
     id: 'anabook',
-    kicker: '04 / OFFLINE-FIRST ANDROID READER',
+    kicker: '02 / ANDROID APK & DIGITAL READER',
     title: 'AnaBook',
     tagline: 'Offline-first Android eBook reader for 29,178+ Bangla, English & NCTB books.',
     description:
@@ -124,14 +70,70 @@ const featuredProjects = [
       url: 'https://github.com/salman-anik/AnaBook/releases/latest/download/AnaBook.apk',
     },
   },
+]
+
+const threeDProjects = [
+  {
+    id: 'frustration',
+    kicker: '01 / 3D AERIAL STRIKE & CAMPUS SIM',
+    title: 'Frustration',
+    tagline: 'Supersonic 3D fighter jet aerial strike & East West University campus simulator.',
+    description:
+      'A high-performance React Three Fiber and Three.js 3D simulator featuring supersonic fighter jet flight with realistic aerodynamics, combat effects, dual-ring tactical HUD, and third-person EWU campus exploration.',
+    statusLabel: '3D WebGL',
+    tags: ['Three.js', 'React Three Fiber', 'TypeScript'],
+    icon: Plane,
+    image: '/projects/frustration.jpg',
+    imageAlt: 'Frustration 3D fighter jet flying over East West University campus in Aftabnagar',
+    highlights: [
+      'Supersonic vapor cones, shockwave burst, Mach diamonds, slipstream ribbons, and afterburner trails',
+      'Dual Jet flight & 3rd-person Walk modes across EWU buildings, main gate, and Aftabnagar cityscape',
+      'Dual-ring tactical combat HUD, interactive minimap radar, full Dhaka map modal, and realistic SFX audio',
+    ],
+    stats: [
+      { value: 'Supersonic', label: 'Vapor Cones & Mach' },
+      { value: 'Dual HUD', label: 'Tactical Radar & Map' },
+      { value: 'Jet + Walk', label: 'Dual Sim Modes' },
+      { value: '5 Tiers', label: 'Graphics Quality' },
+    ],
+    liveUrl: 'https://frustration-omega.vercel.app/',
+    liveLabel: 'Launch Sim',
+  },
+  {
+    id: 'albartross-sa',
+    kicker: '02 / 3D PROCEDURAL WEBGL',
+    title: 'Albartross SA',
+    tagline: 'Procedural 3D flight over islands, misty rivers, and open sea.',
+    description:
+      'A Three.js and Next.js WebGL flight world where you glide as an albatross alongside a glowing pink companion bird through dynamic weather and day/night cycles.',
+    statusLabel: '3D WebGL',
+    tags: ['Three.js', 'Next.js', 'WebGL'],
+    icon: Feather,
+    image: '/projects/albartross.jpg',
+    imageAlt: 'Albartross SA two birds flying together over a flower island',
+    highlights: [
+      'Infinite streaming islands, waterfalls, coastal foam, and stone monoliths',
+      'Pink companion bird with roaming AI, Fly Together mode, and explore-together guidance',
+      'Day/night sky, mist, rain, snow, sea ice floes, rotating mini-map, and mobile PWA',
+    ],
+    stats: [
+      { value: '3D WebGL', label: 'Three.js Shaders' },
+      { value: 'Companion', label: 'Partner Bird AI' },
+      { value: 'Dynamic', label: 'Weather & Sky' },
+      { value: 'Mobile PWA', label: 'Touch & Fullscreen' },
+    ],
+    liveUrl: 'https://albartross-sa.vercel.app/',
+    liveLabel: 'Fly Live',
+    githubUrl: 'https://github.com/salman-anik/Albartross-SA',
+  },
   {
     id: 'threedewu',
-    kicker: '05 / 3D ARCHITECTURAL CAMPUS MODEL',
+    kicker: '03 / 3D ARCHITECTURAL CAMPUS MODEL',
     title: 'ThreeDewu',
     tagline: 'Interactive 3D architectural campus model of East West University (EWU).',
     description:
       'A real-time React Three Fiber and Three.js 3D campus explorer of East West University in Aftabnagar, Dhaka—featuring all campus blocks, B2–9F floor cutaways, X-Ray mode, room inspection, and GLB export.',
-    statusLabel: 'Live Web App',
+    statusLabel: '3D Model',
     tags: ['Three.js', 'React Three Fiber', 'TypeScript'],
     icon: Building2,
     image: '/projects/threedewu.jpg',
@@ -151,38 +153,13 @@ const featuredProjects = [
     liveLabel: 'Explore 3D',
   },
   {
-    id: 'ewu-website',
-    kicker: '06 / UNIVERSITY WEB & 3D CAMPUS',
-    title: 'EWU Website Redesign',
-    tagline: 'Multi-page East West University portal with an 8-building 3D campus navigator.',
-    description:
-      'A redesigned multi-page East West University web experience built with React, TypeScript, and React Three Fiber—featuring an interactive 8-building 3D campus navigator, Spring 2027 admission countdown, and 1,314 combined pages.',
-    statusLabel: 'Live Web App',
-    tags: ['React Three Fiber', 'TypeScript', 'Tailwind CSS'],
-    icon: Globe,
-    highlights: [
-      'Interactive 8-building 3D campus navigator integrated directly into the university portal',
-      'Spring 2027 admission countdown, academic departments, and multi-page navigation',
-      '1,314 combined pages structured with React Router and responsive Tailwind UI',
-    ],
-    stats: [
-      { value: '8 Buildings', label: '3D Campus Map' },
-      { value: '1,314', label: 'Combined Pages' },
-      { value: 'Spring 2027', label: 'Admission Timer' },
-      { value: '3D WebGL', label: 'R3F Navigator' },
-    ],
-    liveUrl: 'https://ewu-website-pi.vercel.app/',
-    liveLabel: 'Visit Site',
-    githubUrl: 'https://github.com/salman-anik/ewu-website',
-  },
-  {
     id: 'finit',
-    kicker: '07 / 3D PROCEDURAL SPACE EXPLORER',
+    kicker: '04 / 3D PROCEDURAL SPACE EXPLORER',
     title: 'Infinite Cosmos (Finit)',
     tagline: 'Open-world 3D space exploration game through a procedurally generated universe.',
     description:
       'An open-world Three.js and React 19 space flight experience where you pilot a futuristic spacecraft across an endless procedurally generated cosmos of planets, solar systems, nebulae, and galaxies.',
-    statusLabel: 'Live Web App',
+    statusLabel: '3D WebGL',
     tags: ['Three.js', 'React 19', 'Gemini API'],
     icon: Rocket,
     highlights: [
@@ -198,6 +175,33 @@ const featuredProjects = [
     ],
     liveUrl: 'https://finit-steel.vercel.app/',
     liveLabel: 'Launch Cosmos',
+  },
+]
+
+const websiteProjects = [
+  {
+    id: 'abu-saleh-junnun',
+    kicker: '01 / PERSONAL PORTFOLIO WEBSITE',
+    title: 'Advocate Abu Saleh Junnun',
+    tagline: 'Responsive legal portfolio website for Dhaka Bar Association advocate.',
+    description:
+      'A clean, responsive personal portfolio website built for Advocate Abu Saleh Junnun featuring practice areas, legal experience, dark/light mode, and structured SEO metadata.',
+    statusLabel: 'Live Website',
+    tags: ['Web', 'Responsive UI', 'SEO'],
+    icon: Globe,
+    highlights: [
+      'Dedicated sections for legal practice areas, court experience, and client contact',
+      'Dark and light theme toggle with mobile-responsive layout',
+      'Configured with Open Graph and structured SEO metadata',
+    ],
+    stats: [
+      { value: 'Dhaka Bar', label: 'Legal Practice' },
+      { value: 'Dark/Light', label: 'Theme Mode' },
+      { value: 'SEO', label: 'Metadata Ready' },
+      { value: 'Vercel', label: 'Live Hosting' },
+    ],
+    liveUrl: 'https://abu-saleh-junnun.vercel.app/',
+    liveLabel: 'Visit Website',
   },
 ]
 
@@ -265,15 +269,47 @@ function Projects() {
     <>
       <section className="section-shell section" id="projects">
         <div className="section-heading reveal">
-          <p className="eyebrow">04 / FEATURED PROJECTS</p>
-          <h2>Featured Projects</h2>
+          <p className="eyebrow">04 / ANDROID APPS (APK &amp; WEB)</p>
+          <h2>Android Apps &amp; Portals</h2>
           <p className="section-intro">
-            Seven flagship engineering, mobile, and 3D WebGL applications built and maintained on GitHub.
+            Offline-first React Native &amp; Expo Android applications paired with web portals and automated APK releases.
           </p>
         </div>
 
         <div className="projects-bento-grid">
-          {featuredProjects.map((project) => (
+          {apkProjects.map((project) => (
+            <FeaturedProjectCard key={project.id} {...project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section-shell section" id="3d-models">
+        <div className="section-heading reveal">
+          <p className="eyebrow">05 / 3D MODELS &amp; WEBGL</p>
+          <h2>3D Models &amp; Simulators</h2>
+          <p className="section-intro">
+            Interactive Three.js and React Three Fiber 3D worlds, architectural campus models, and procedural simulators.
+          </p>
+        </div>
+
+        <div className="projects-bento-grid">
+          {threeDProjects.map((project) => (
+            <FeaturedProjectCard key={project.id} {...project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section-shell section" id="websites">
+        <div className="section-heading reveal">
+          <p className="eyebrow">06 / WEBSITES</p>
+          <h2>Websites</h2>
+          <p className="section-intro">
+            Production web experiences designed and deployed on Vercel.
+          </p>
+        </div>
+
+        <div className="projects-bento-grid">
+          {websiteProjects.map((project) => (
             <FeaturedProjectCard key={project.id} {...project} />
           ))}
         </div>
@@ -281,10 +317,10 @@ function Projects() {
 
       <section className="section-shell section" id="data-collection">
         <div className="section-heading reveal">
-          <p className="eyebrow">05 / DATA COLLECTION PROJECTS</p>
+          <p className="eyebrow">07 / DATA &amp; DRIVE COLLECTIONS</p>
           <h2>Data Collection Projects</h2>
           <p className="section-intro">
-            Large-scale open datasets and curated digital archives structured for research, AI/ML, and public access.
+            Large-scale open datasets and curated digital archives synced with Google Drive for research and AI/ML.
           </p>
         </div>
 

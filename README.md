@@ -85,7 +85,7 @@ Python
 
 ---
 
-## 🚀 Featured Projects
+## 📱 Android Apps (APK & Web Portals)
 
 ### 1. 🫀 [AnaPharm](https://github.com/salman-anik/AnaPharm) — 3D Human Anatomy & Bangladesh Medicine Database
 
@@ -134,7 +134,23 @@ A standalone **React Native & Expo** Android reader app engineered to carry **29
 
 ---
 
-### 3. 🕊️ [Albartross SA](https://github.com/salman-anik/Albartross-SA) — 3D Procedural WebGL Flight Experience
+## 🧊 3D Models & Interactive WebGL
+
+### 1. ✈️ Frustration — Supersonic 3D Fighter Jet & EWU Campus Simulator
+
+<div align="center">
+
+[![Live Web App](https://img.shields.io/badge/Live_App-frustration--omega.vercel.app-991b1b?style=for-the-badge&logo=vercel&logoColor=white)](https://frustration-omega.vercel.app/)
+
+</div>
+
+A high-performance 3D fighter jet aerial strike and campus explorer simulator over **East West University (Aftabnagar, Dhaka)** built with **React Three Fiber**, **Three.js**, and **TypeScript**:
+* ✈️ **Supersonic Aerodynamics & FX:** Realistic supersonic vapor cones, sonic shockwave bursts, Mach diamonds, slipstream ribbons, and afterburner smoke trails.
+* 🎮 **Dual Jet & Walk Modes:** Pilot a fighter jet with combat effects and camera shake, or explore EWU buildings and the Aftabnagar cityscape on foot in 3rd-person.
+* 🗺️ **Dual-Ring Tactical HUD & Radar:** Real-time dual-ring combat HUD, floor-aware minimap radar, full interactive Dhaka map modal, and realistic engine & SFX audio.
+* 🌦️ **Dynamic Atmosphere & Presets:** Switch between **Day**, **Golden**, and **Night** lighting, dynamic weather, and 5 graphics quality tiers (`very-low` to `ultra`).
+
+### 2. 🕊️ [Albartross SA](https://github.com/salman-anik/Albartross-SA) — 3D Procedural WebGL Flight Experience
 
 <div align="center">
 
@@ -149,21 +165,7 @@ A procedural 3D WebGL flight experience built with **Three.js** and **Next.js**,
 * 🌦️ **Dynamic Atmosphere:** Real-time day/night cycle, sun/moon arcs, stars, clouds, rain, wind gusts, snow accumulation, and sea ice floes.
 * 📱 **Cross-Platform & Mobile Fullscreen:** Smooth keyboard/mouse controls and mobile touch drag-to-steer with hold-to-boost, plus fullscreen PWA support.
 
-### 4. ✈️ Frustration — Supersonic 3D Fighter Jet & EWU Campus Simulator
-
-<div align="center">
-
-[![Live Web App](https://img.shields.io/badge/Live_App-frustration--omega.vercel.app-991b1b?style=for-the-badge&logo=vercel&logoColor=white)](https://frustration-omega.vercel.app/)
-
-</div>
-
-A high-performance 3D fighter jet aerial strike and campus explorer simulator over **East West University (Aftabnagar, Dhaka)** built with **React Three Fiber**, **Three.js**, and **TypeScript**:
-* ✈️ **Supersonic Aerodynamics & FX:** Realistic supersonic vapor cones, sonic shockwave bursts, Mach diamonds, slipstream ribbons, and afterburner smoke trails.
-* 🎮 **Dual Jet & Walk Modes:** Pilot a fighter jet with combat effects and camera shake, or explore EWU buildings and the Aftabnagar cityscape on foot in 3rd-person.
-* 🗺️ **Dual-Ring Tactical HUD & Radar:** Real-time dual-ring combat HUD, floor-aware minimap radar, full interactive Dhaka map modal, and realistic engine & SFX audio.
-* 🌦️ **Dynamic Atmosphere & Presets:** Switch between **Day**, **Golden**, and **Night** lighting, dynamic weather, and 5 graphics quality tiers (`very-low` to `ultra`).
-
-### 5. 🏛️ ThreeDewu — Interactive 3D EWU Campus Model
+### 3. 🏛️ ThreeDewu — Interactive 3D EWU Campus Model
 
 <div align="center">
 
@@ -180,25 +182,7 @@ An interactive 3D architectural campus model of **East West University (EWU)** i
 * 📐 **3D Exterior, Floor Cutaway & X-Ray Modes:** Inspect every level from **B2 to 9F** with clickable building and room badges.
 * 🎓 **Detailed Interiors & GLB Export:** Features the Manzur Elahi Auditorium, CSE labs, library, classrooms, dynamic lighting presets, and one-click `.glb` 3D model export.
 
----
-
-### 6. 🌐 [EWU Website Redesign](https://github.com/salman-anik/ewu-website) — East West University Portal & 3D Campus
-
-<div align="center">
-
-[![Live Web App](https://img.shields.io/badge/Live_Site-ewu--website--pi.vercel.app-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://ewu-website-pi.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-salman--anik%2Fewu--website-181717?style=for-the-badge&logo=github)](https://github.com/salman-anik/ewu-website)
-
-</div>
-
-A redesigned multi-page **East West University** web portal built with **React**, **TypeScript**, **React Three Fiber**, and **Tailwind CSS**:
-* 🏛️ **8-Building 3D Campus Navigator:** Interactive 3D campus explorer integrated directly into the university portal.
-* ⏳ **Spring 2027 Admission Countdown:** Live countdown, academic departments, and structured university information.
-* 📄 **1,314 Combined Pages:** Multi-page React Router architecture with responsive Tailwind UI.
-
----
-
-### 7. 🚀 Infinite Cosmos (Finit) — 3D Procedural Space Exploration Game
+### 4. 🚀 Infinite Cosmos (Finit) — 3D Procedural Space Exploration Game
 
 <div align="center">
 
@@ -210,6 +194,20 @@ An open-world 3D space exploration game built with **Three.js**, **React 19**, *
 * 🌌 **Endless Procedural Universe:** Pilot a futuristic spacecraft through procedurally generated planets, solar systems, nebulae, and galaxies.
 * 🛸 **Real-Time 3D Flight Engine:** Built with Three.js, Motion animations, and Tailwind CSS.
 * 🤖 **Server-Side Gemini AI:** Integrated with Express and `@google/genai` for dynamic cosmic experiences.
+
+---
+
+## 🌐 Websites
+
+### 1. ⚖️ Advocate Abu Saleh Junnun — Personal Portfolio Website
+
+<div align="center">
+
+[![Live Website](https://img.shields.io/badge/Live_Website-abu--saleh--junnun.vercel.app-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://abu-saleh-junnun.vercel.app/)
+
+</div>
+
+A responsive personal portfolio website for **Advocate Abu Saleh Junnun** (Dhaka Bar Association) featuring legal practice areas, court experience, dark/light mode, and SEO metadata.
 
 ---
 
