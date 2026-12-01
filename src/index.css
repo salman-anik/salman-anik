@@ -1871,32 +1871,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
    Moving Multi-Row Skills Marquee (What I Work With)
    ========================================================================== */
 
-.floating-3d-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0.48;
-  transition: opacity 0.3s ease;
-}
-
-[data-theme='dark'] .floating-3d-bg {
-  opacity: 0.62;
-}
-
-.floating-3d-bg canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-main,
-.footer {
-  position: relative;
-  z-index: 1;
-}
-
 .skills-filter-bar {
   display: flex;
   flex-wrap: wrap;
