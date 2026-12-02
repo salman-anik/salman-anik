@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Facebook, Github, Linkedin, Youtube, MessageSquare, MapPin, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, MapPin, Sparkles } from 'lucide-react'
 import { scrollToElement } from '../utils/smoothScroll'
 
 function Hero() {
@@ -43,8 +43,9 @@ function Hero() {
           <a href="https://github.com/salman-anik" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href="https://www.linkedin.com/in/salman-anik-5a7015294" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href="https://www.facebook.com/salmananikAI" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
-          <a href="https://www.youtube.com/@salmananik-cz4dx" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={18} /></a>
+          <a href="https://www.youtube.com/@salmananik-bd" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={18} /></a>
           <a href="https://www.quora.com/profile/Salman-Anik-2-1" target="_blank" rel="noreferrer" aria-label="Quora"><MessageSquare size={18} /></a>
+          <a href="https://freenovelreader.blogspot.com/" target="_blank" rel="noreferrer" aria-label="Blogger"><BookOpen size={18} /></a>
         </div>
 
         <button className="scroll-cue" onClick={() => scrollToElement(document.getElementById('about'))}>
