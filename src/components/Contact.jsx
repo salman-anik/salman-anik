@@ -17,7 +17,7 @@ function Contact() {
         <div className="contact-links">
           <a href="https://github.com/salman-anik" target="_blank" rel="noreferrer"><Github size={17} /> GitHub ↗</a>
           <a href="https://www.linkedin.com/in/salman-anik-5a7015294" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn ↗</a>
-          <a href="https://www.facebook.com/iamsalmananik" target="_blank" rel="noreferrer"><Facebook size={17} /> Facebook ↗</a>
+          <a href="https://www.facebook.com/salmananikAI" target="_blank" rel="noreferrer"><Facebook size={17} /> Facebook ↗</a>
         </div>
       </div>
     </section>
