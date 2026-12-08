@@ -4,12 +4,14 @@ import { scrollToElement } from '../utils/smoothScroll'
 function Hero() {
   return (
     <section className="hero section-shell" id="home">
-      <div className="hero-content reveal">
+      <div className="hero-content">
         <div className="profile-frame">
           <img
             src="/profile.jpg"
             alt="Salman Anik"
             className="profile-image"
+            fetchPriority="high"
+            decoding="async"
             onError={(event) => {
               event.currentTarget.style.display = 'none'
               event.currentTarget.parentElement.classList.add('profile-fallback')
