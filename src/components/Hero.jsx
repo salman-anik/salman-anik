@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, MapPin, Sparkles } from 'lucide-react'
+import { Archive, ArrowDown, ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, MapPin, Sparkles } from 'lucide-react'
 import { scrollToElement } from '../utils/smoothScroll'
 
 function Hero() {
@@ -47,7 +47,8 @@ function Hero() {
           <a href="https://www.facebook.com/salmananikAI" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
           <a href="https://www.youtube.com/@salmananik-bd" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={18} /></a>
           <a href="https://www.quora.com/profile/Salman-Anik-2-1" target="_blank" rel="noreferrer" aria-label="Quora"><MessageSquare size={18} /></a>
-          <a href="https://freenovelreader.blogspot.com/" target="_blank" rel="noreferrer" aria-label="Blogger"><BookOpen size={18} /></a>
+          <a href="https://salmananik-me.blogspot.com/" target="_blank" rel="noreferrer" aria-label="Blogger"><BookOpen size={18} /></a>
+          <a href="https://archive.org/details/@salman_anik" target="_blank" rel="noreferrer" aria-label="Internet Archive"><Archive size={18} /></a>
         </div>
 
         <button className="scroll-cue" onClick={() => scrollToElement(document.getElementById('about'))}>

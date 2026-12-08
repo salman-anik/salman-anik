@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, Mail } from 'lucide-react'
+import { Archive, ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, Mail } from 'lucide-react'
 
 function Contact() {
   return (
@@ -20,7 +20,8 @@ function Contact() {
           <a href="https://www.facebook.com/salmananikAI" target="_blank" rel="noreferrer"><Facebook size={17} /> Facebook ↗</a>
           <a href="https://www.youtube.com/@salmananik-bd" target="_blank" rel="noreferrer"><Youtube size={17} /> YouTube ↗</a>
           <a href="https://www.quora.com/profile/Salman-Anik-2-1" target="_blank" rel="noreferrer"><MessageSquare size={17} /> Quora ↗</a>
-          <a href="https://freenovelreader.blogspot.com/" target="_blank" rel="noreferrer"><BookOpen size={17} /> Blogger ↗</a>
+          <a href="https://salmananik-me.blogspot.com/" target="_blank" rel="noreferrer"><BookOpen size={17} /> Blogger ↗</a>
+          <a href="https://archive.org/details/@salman_anik" target="_blank" rel="noreferrer"><Archive size={17} /> Archive ↗</a>
         </div>
       </div>
     </section>
