@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Archive, ArrowDown, ArrowUpRight, BookOpen, Facebook, Github, Linkedin, Youtube, MessageSquare, MapPin, Sparkles } from 'lucide-react'
 import { scrollToElement } from '../utils/smoothScroll'
 
@@ -6,12 +7,14 @@ function Hero() {
     <section className="hero section-shell" id="home">
       <div className="hero-content">
         <div className="profile-frame">
-          <img
+          <Image
             src="/profile.jpg"
             alt="Salman Anik"
+            width={220}
+            height={220}
+            sizes="180px"
+            priority
             className="profile-image"
-            fetchPriority="high"
-            decoding="async"
             onError={(event) => {
               event.currentTarget.style.display = 'none'
               event.currentTarget.parentElement.classList.add('profile-fallback')

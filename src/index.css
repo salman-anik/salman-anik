@@ -93,6 +93,8 @@ button { border: 0; background: transparent; cursor: pointer; }
 .section {
   padding: 115px 0;
   scroll-margin-top: 105px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 .site-header {
@@ -883,8 +885,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s cubic-bezier(.2, .7, .2, 1);
 }
 
 .reveal.is-visible { opacity: 1; transform: translateY(0); }

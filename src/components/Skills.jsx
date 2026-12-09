@@ -90,7 +90,7 @@ function Skills() {
         </p>
       </div>
 
-      <div className="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by domain">
+      <div className="skills-filter-bar" role="tablist" aria-label="Filter skills by domain">
         <button
           type="button"
           role="tab"
@@ -127,7 +127,7 @@ function Skills() {
           const GroupIcon = group.icon
           const count = group.subgroups.reduce((s, sub) => s + sub.items.length, 0)
           return (
-            <article className="skills-bento-card reveal" key={group.id}>
+            <article className="skills-bento-card" key={group.id}>
               <div className="skills-bento-top">
                 <span className="project-kicker-pill">{group.kicker}</span>
                 <div className="skills-bento-badge-row">
@@ -161,7 +161,7 @@ function Skills() {
         })}
       </div>
 
-      <div className="skills-focus-strip reveal">
+      <div className="skills-focus-strip">
         <span>
           <Smartphone size={14} aria-hidden="true" /> Mobile &amp; Web Engineering
         </span>

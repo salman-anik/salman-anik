@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowUpRight, CheckCircle2, Download, FolderOpen, Github } from 'lucide-react'
 
 function FeaturedProjectCard({
@@ -56,7 +57,14 @@ function FeaturedProjectCard({
               >
                 <div className="phone-notch" aria-hidden="true" />
                 <div className="phone-screen">
-                  <img src={item.src} alt={item.alt || title} loading="lazy" />
+                  <Image
+                    src={item.src}
+                    alt={item.alt || title}
+                    width={360}
+                    height={720}
+                    sizes="(max-width: 768px) 30vw, 140px"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="phone-home-bar" aria-hidden="true" />
               </div>
@@ -73,7 +81,14 @@ function FeaturedProjectCard({
                 <span className="browser-dot" />
               </div>
               <div className="browser-viewport">
-                <img src={image} alt={imageAlt || title} loading="lazy" />
+                <Image
+                  src={image}
+                  alt={imageAlt || title}
+                  width={800}
+                  height={500}
+                  sizes="(max-width: 768px) 92vw, 460px"
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
