@@ -1,21 +1,20 @@
-import Image from 'next/image'
-import { Award, Crosshair, Flame, Gamepad2, Shield, Star, Swords, Trophy } from 'lucide-react'
+import { Award, Crown, Crosshair, Flame, Gamepad2, Heart, Shield, Star, Swords, Trophy } from 'lucide-react'
 
 const mlbbStats = [
-  { icon: Star, label: 'Current Rank', value: 'Mythic ★ 82' },
-  { icon: Trophy, label: 'Highest Rank', value: 'Mythical Immortal ★ 147' },
   { icon: Swords, label: 'Matches Played', value: '10,778' },
-  { icon: Award, label: 'Exp Lane MVP / Ace', value: '×75 MVP · ×236 Ace' },
-  { icon: Flame, label: 'Decisive Control IV', value: '×155' },
-  { icon: Shield, label: 'Account Level & Medals', value: 'Lv. 71 · 10× Mythic Medal' },
+  { icon: Award, label: 'Exp Lane MVP IV', value: '×75' },
+  { icon: Flame, label: 'Exp Lane Ace IV', value: '×236' },
+  { icon: Star, label: 'Decisive Control IV', value: '×155' },
+  { icon: Shield, label: 'Mythic Medals', value: '10 Seasons' },
+  { icon: Trophy, label: 'Collector & Squad', value: 'Expert Collector III · Titan Lv.7' },
 ]
 
 const mlbbBadges = [
   'Bangladesh No.91 Suyou',
   'Exp Lane Specialist',
-  'Titan Lv.7',
-  'Expert Collector III',
-  '6,185 Likes · 86,145 Popularity',
+  'Account Level 71',
+  '86,145 Popularity',
+  '6,185 Likes',
 ]
 
 const otherGames = [
@@ -62,15 +61,46 @@ function Gaming() {
         </div>
 
         <div className="gaming-showcase-grid">
-          <div className="gaming-profile-frame">
-            <Image
-              src="/mlbb-profile.jpg"
-              alt="Mobile Legends: Bang Bang profile — WHOEVER !¡, Bangladesh No.91 Suyou, Highest Rank 147 Stars"
-              width={1024}
-              height={461}
-              sizes="(max-width: 860px) 100vw, 540px"
-              className="gaming-profile-image"
-            />
+          <div className="gaming-player-card">
+            <div className="gaming-player-top">
+              <div className="gaming-avatar-badge" aria-hidden="true">
+                <Crown size={22} />
+              </div>
+              <div className="gaming-player-meta">
+                <span className="gaming-player-tag">Exp Lane · Suyou Main</span>
+                <h4>WHOEVER !¡</h4>
+                <p>Level 71 · ID 1691483338 (18169)</p>
+              </div>
+            </div>
+
+            <div className="gaming-ranks-row">
+              <div className="gaming-rank-box">
+                <span>Current Rank</span>
+                <strong>
+                  <Star size={15} className="gaming-star-icon" aria-hidden="true" />
+                  Mythic ★ 82
+                </strong>
+              </div>
+              <div className="gaming-rank-box is-peak">
+                <span>Highest Rank</span>
+                <strong>
+                  <Trophy size={15} className="gaming-trophy-icon" aria-hidden="true" />
+                  Immortal ★ 147
+                </strong>
+              </div>
+            </div>
+
+            <div className="gaming-player-footer">
+              <span>
+                <Swords size={14} aria-hidden="true" /> 10,778 Matches
+              </span>
+              <span>
+                <Heart size={14} aria-hidden="true" /> 6,185 Likes
+              </span>
+              <span>
+                <Flame size={14} aria-hidden="true" /> 86,145 Pop.
+              </span>
+            </div>
           </div>
 
           <div className="gaming-stats-grid">
