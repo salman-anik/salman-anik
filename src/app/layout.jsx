@@ -2,27 +2,48 @@ import '../index.css'
 
 export const metadata = {
   metadataBase: new URL('https://salmananik.vercel.app'),
-  title: 'Salman Anik — CSE Student | AI & Data Science Portfolio',
+  applicationName: 'Salman Anik Portfolio',
+  title: {
+    default: 'Salman Anik — CSE Student | AI & Data Science Portfolio',
+    template: '%s | Salman Anik',
+  },
   description:
-    'Salman Anik is a Computer Science and Engineering student at East West University in Dhaka, Bangladesh, building projects in AI, Data Science, Python, SQL, and Web Development.',
+    'Salman Anik is a Computer Science and Engineering student at East West University in Dhaka, Bangladesh, building projects in AI, Data Science, Python, SQL, Android, 3D WebGL, and Web Development.',
   keywords: [
     'Salman Anik',
     'Salman Anik portfolio',
+    'Salman Anik EWU',
+    'Salman Anik GitHub',
     'East West University CSE',
     'Data Science Bangladesh',
     'AI Developer Bangladesh',
+    'Bangladesh Biggest Public Database',
+    'Bangladesh Biggest eBook Library',
+    'AnaPharm',
+    'AnaBook',
     'Python',
     'SQL',
     'Machine Learning',
+    'Next.js',
+    'Three.js',
   ],
   authors: [{ name: 'Salman Anik', url: 'https://salmananik.vercel.app' }],
   creator: 'Salman Anik',
+  publisher: 'Salman Anik',
+  category: 'technology',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   alternates: {
     canonical: '/',
   },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -42,7 +63,10 @@ export const metadata = {
     apple: '/apple-icon.png',
   },
   openGraph: {
-    type: 'website',
+    type: 'profile',
+    firstName: 'Salman',
+    lastName: 'Anik',
+    username: 'salman-anik',
     locale: 'en_US',
     url: 'https://salmananik.vercel.app',
     siteName: 'Salman Anik',
@@ -54,7 +78,7 @@ export const metadata = {
         url: '/profile.jpg',
         width: 800,
         height: 800,
-        alt: 'Salman Anik',
+        alt: 'Salman Anik — Computer Science & Data Science Portfolio',
       },
     ],
   },
@@ -77,31 +101,58 @@ const siteJsonLd = {
       '@type': 'WebSite',
       '@id': 'https://salmananik.vercel.app/#website',
       name: 'Salman Anik',
+      alternateName: 'Salman Anik Portfolio',
       url: 'https://salmananik.vercel.app',
       description:
         'Personal portfolio of Salman Anik — Computer Science and Engineering student at East West University focused on AI, Data Science, Python, and SQL.',
       inLanguage: 'en',
-      author: {
+      publisher: {
         '@id': 'https://salmananik.vercel.app/#person',
       },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://salmananik.vercel.app/#profilepage',
+      url: 'https://salmananik.vercel.app',
+      name: 'Salman Anik — CSE Student | AI & Data Science Portfolio',
+      isPartOf: {
+        '@id': 'https://salmananik.vercel.app/#website',
+      },
+      mainEntity: {
+        '@id': 'https://salmananik.vercel.app/#person',
+      },
+      inLanguage: 'en',
     },
     {
       '@type': 'Person',
       '@id': 'https://salmananik.vercel.app/#person',
       name: 'Salman Anik',
+      alternateName: ['salman-anik', 'Salman Anik EWU'],
       url: 'https://salmananik.vercel.app',
-      image: 'https://salmananik.vercel.app/profile.jpg',
+      email: 'mailto:salmananik.bd@gmail.com',
+      telephone: '+8801342247108',
+      image: {
+        '@type': 'ImageObject',
+        url: 'https://salmananik.vercel.app/profile.jpg',
+        width: 800,
+        height: 800,
+      },
       jobTitle: 'Computer Science & Engineering Student',
       description:
-        'Computer Science and Engineering student at East West University in Dhaka, Bangladesh, exploring Data Science, Machine Learning, Python, and SQL.',
+        'Computer Science and Engineering student at East West University in Dhaka, Bangladesh, exploring Data Science, Machine Learning, Python, SQL, and Web Development.',
       affiliation: {
         '@type': 'CollegeOrUniversity',
         name: 'East West University',
+        url: 'https://www.ewubd.edu/',
       },
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Dhaka',
         addressCountry: 'BD',
+      },
+      nationality: {
+        '@type': 'Country',
+        name: 'Bangladesh',
       },
       knowsAbout: [
         'Data Science',
@@ -109,16 +160,60 @@ const siteJsonLd = {
         'Artificial Intelligence',
         'Python',
         'SQL',
+        'Data Analytics',
         'Web Development',
+        'Next.js',
+        'React',
+        'Three.js',
+        'WebGL',
+        'Android Development',
       ],
       sameAs: [
         'https://github.com/salman-anik',
         'https://www.linkedin.com/in/salman-anik-5a7015294',
-        'https://www.facebook.com/salmananikAI',
-        'https://www.youtube.com/@salmananik-bd',
-        'https://www.quora.com/profile/Salman-Anik-2-1',
-        'https://salmananik-me.blogspot.com/',
+        'https://www.facebook.com/iamsalmananik',
+        'https://wa.me/8801342247108',
         'https://archive.org/details/@salman_anik',
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://salmananik.vercel.app/#projects',
+      name: 'Featured Projects by Salman Anik',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'AnaPharm',
+          description: 'Offline-first Android & Web anatomy and pharmacology reference app.',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'AnaBook',
+          description: 'Offline-capable digital reading and library Android & Web application.',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Bangladesh Biggest Public Database',
+          url: 'https://github.com/salman-anik/Bangladesh-Biggest-Public-Database',
+          description: 'Categorized open datasets for Bangladesh (JSON/CSV/GeoJSON).',
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: 'Bangladesh Biggest eBook Library',
+          url: 'https://github.com/salman-anik/Bangladesh-Biggest-eBook-Library',
+          description: 'Bangla and English PDF/EPUB digital library across 25 categories.',
+        },
+        {
+          '@type': 'ListItem',
+          position: 5,
+          name: 'Albartross SA',
+          url: 'https://github.com/salman-anik/Albartross-SA',
+          description: 'Interactive Next.js 3D Albatross Explorer built with WebGL.',
+        },
       ],
     },
   ],
@@ -127,7 +222,10 @@ const siteJsonLd = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#f5f7fb',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f7fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0b' },
+  ],
 }
 
 export default function RootLayout({ children }) {

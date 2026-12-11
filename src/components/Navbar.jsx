@@ -9,7 +9,6 @@ const links = [
   ['Education', 'education'],
   ['Projects', 'projects'],
   ['Data Projects', 'data-collection'],
-  ['Gaming', 'gaming'],
   ['Contact', 'contact'],
 ]
 
