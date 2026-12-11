@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Archive, ArrowDown, ArrowUpRight, Facebook, Github, Linkedin, MessageCircle, MapPin, Sparkles } from 'lucide-react'
+import { Archive, ArrowDown, ArrowUpRight, Facebook, Github, Linkedin, MapPin, Sparkles } from 'lucide-react'
 import { scrollToElement } from '../utils/smoothScroll'
 
 function Hero() {
@@ -48,7 +48,6 @@ function Hero() {
           <a href="https://github.com/salman-anik" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
           <a href="https://www.linkedin.com/in/salman-anik-5a7015294" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href="https://www.facebook.com/iamsalmananik" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
-          <a href="https://wa.me/8801342247108" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={18} /></a>
           <a href="https://archive.org/details/@salman_anik" target="_blank" rel="noreferrer" aria-label="Internet Archive"><Archive size={18} /></a>
         </div>
 

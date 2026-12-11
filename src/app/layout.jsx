@@ -130,7 +130,6 @@ const siteJsonLd = {
       alternateName: ['salman-anik', 'Salman Anik EWU'],
       url: 'https://salmananik.vercel.app',
       email: 'mailto:salmananik.bd@gmail.com',
-      telephone: '+8801342247108',
       image: {
         '@type': 'ImageObject',
         url: 'https://salmananik.vercel.app/profile.jpg',
@@ -172,7 +171,6 @@ const siteJsonLd = {
         'https://github.com/salman-anik',
         'https://www.linkedin.com/in/salman-anik-5a7015294',
         'https://www.facebook.com/iamsalmananik',
-        'https://wa.me/8801342247108',
         'https://archive.org/details/@salman_anik',
       ],
     },
