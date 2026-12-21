@@ -14,7 +14,39 @@ const links = [
 
 function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState('')
   const navRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const sections = links
+      .map(([, id]) => document.getElementById(id))
+      .filter(Boolean)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id)
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -35,20 +67,28 @@ function Navbar({ theme, onToggleTheme }) {
   }, [open])
 
   const goTo = (id) => {
+    setActiveId(id)
     scrollToElement(document.getElementById(id))
     setOpen(false)
   }
 
   return (
     <header className="site-header">
-      <nav className="navbar" ref={navRef} aria-label="Primary navigation">
-        <button className="brand" onClick={() => { scrollToTop(); setOpen(false) }}>
+      <nav className={`navbar ${scrolled ? 'is-scrolled' : ''}`} ref={navRef} aria-label="Primary navigation">
+        <button className="brand" onClick={() => { scrollToTop(); setActiveId(''); setOpen(false) }}>
           SA<span>.</span>
         </button>
 
         <div id="primary-nav-links" className={`nav-links ${open ? 'is-open' : ''}`}>
           {links.map(([label, id]) => (
-            <button key={id} onClick={() => goTo(id)}>{label}</button>
+            <button
+              key={id}
+              className={activeId === id ? 'is-active' : ''}
+              aria-current={activeId === id ? 'location' : undefined}
+              onClick={() => goTo(id)}
+            >
+              {label}
+            </button>
           ))}
           <a className="nav-resume" href="/Salman-Anik-Resume.pdf" download onClick={() => setOpen(false)}>
             Resume <ArrowDownToLine size={14} />

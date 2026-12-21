@@ -7,20 +7,22 @@ function Hero() {
     <section className="hero section-shell" id="home">
       <div className="hero-content">
         <div className="profile-frame">
-          <Image
-            src="/profile.jpg"
-            alt="Salman Anik"
-            width={220}
-            height={220}
-            sizes="180px"
-            priority
-            className="profile-image"
-            onError={(event) => {
-              event.currentTarget.style.display = 'none'
-              event.currentTarget.parentElement.classList.add('profile-fallback')
-            }}
-          />
-          <span className="profile-initials">SA</span>
+          <div className="profile-frame-inner">
+            <Image
+              src="/profile.jpg"
+              alt="Salman Anik"
+              width={220}
+              height={220}
+              sizes="180px"
+              priority
+              className="profile-image"
+              onError={(event) => {
+                event.currentTarget.style.display = 'none'
+                event.currentTarget.parentElement.classList.add('profile-fallback')
+              }}
+            />
+            <span className="profile-initials">SA</span>
+          </div>
         </div>
 
         <p className="hero-status"><span aria-hidden="true" /> Open to learning and collaboration</p>
@@ -49,6 +51,25 @@ function Hero() {
           <a href="https://www.linkedin.com/in/salman-anik-5a7015294" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
           <a href="https://www.facebook.com/iamsalmananik" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={18} /></a>
           <a href="https://archive.org/details/@salman_anik" target="_blank" rel="noreferrer" aria-label="Internet Archive"><Archive size={18} /></a>
+        </div>
+
+        <div className="hero-metrics" aria-label="Project scale highlights">
+          <div className="hero-metric">
+            <strong>33.2K+</strong>
+            <span>Medicine Brands</span>
+          </div>
+          <div className="hero-metric">
+            <strong>29.1K+</strong>
+            <span>eBooks Indexed</span>
+          </div>
+          <div className="hero-metric">
+            <strong>7+</strong>
+            <span>Live Apps &amp; 3D Sims</span>
+          </div>
+          <div className="hero-metric">
+            <strong>2.33 TB</strong>
+            <span>Open Data Mirror</span>
+          </div>
         </div>
 
         <button className="scroll-cue" onClick={() => scrollToElement(document.getElementById('about'))}>

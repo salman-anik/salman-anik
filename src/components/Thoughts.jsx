@@ -31,7 +31,7 @@ function Thoughts() {
 
       <article className="thought-feature-card reveal">
         <div className="thought-quote-row">
-          <Quote size={24} className="anapharm-pulse-icon" aria-hidden="true" />
+          <Quote size={24} className="thought-accent-icon" aria-hidden="true" />
           <span className="flagship-status-badge anapharm-badge">Thought Post · AI &amp; Future of Work</span>
         </div>
 
@@ -52,7 +52,7 @@ function Thoughts() {
           {pillars.map(({ icon: Icon, title, text }) => (
             <div className="thought-pillar-card" key={title}>
               <div className="thought-pillar-head">
-                <Icon size={18} className="anapharm-pulse-icon" aria-hidden="true" />
+                <Icon size={18} className="thought-accent-icon" aria-hidden="true" />
                 <h4>{title}</h4>
               </div>
               <p>{text}</p>

@@ -275,7 +275,7 @@ function Projects() {
     <>
       <section className="section-shell section" id="projects">
         <div className="section-heading reveal">
-          <p className="eyebrow">04 / ANDROID APPS (APK &amp; WEB)</p>
+          <p className="eyebrow">05 / ANDROID APPS (APK &amp; WEB)</p>
           <h2>Android Apps &amp; Portals</h2>
           <p className="section-intro">
             Offline-first React Native &amp; Expo Android applications paired with web portals and automated APK releases.
@@ -291,7 +291,7 @@ function Projects() {
 
       <section className="section-shell section" id="3d-models">
         <div className="section-heading reveal">
-          <p className="eyebrow">05 / 3D MODELS &amp; WEBGL</p>
+          <p className="eyebrow">06 / 3D MODELS &amp; WEBGL</p>
           <h2>3D Models &amp; Simulators</h2>
           <p className="section-intro">
             Interactive Three.js and React Three Fiber 3D worlds, architectural campus models, and procedural simulators.
@@ -307,7 +307,7 @@ function Projects() {
 
       <section className="section-shell section" id="data-collection">
         <div className="section-heading reveal">
-          <p className="eyebrow">06 / DATA &amp; DRIVE COLLECTIONS</p>
+          <p className="eyebrow">07 / DATA &amp; DRIVE COLLECTIONS</p>
           <h2>Data Collection Projects</h2>
           <p className="section-intro">
             Large-scale open datasets and curated digital archives synced with Google Drive for research and AI/ML.

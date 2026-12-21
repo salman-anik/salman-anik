@@ -17,9 +17,14 @@ function App() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    const saved = localStorage.getItem('salman-theme')
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved)
+    const initial = document.documentElement.dataset.theme
+    if (initial === 'light' || initial === 'dark') {
+      setTheme(initial)
+    } else {
+      const saved = localStorage.getItem('salman-theme')
+      if (saved === 'light' || saved === 'dark') {
+        setTheme(saved)
+      }
     }
     setMounted(true)
   }, [])

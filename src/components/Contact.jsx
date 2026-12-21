@@ -1,18 +1,46 @@
-import { Archive, ArrowUpRight, Facebook, Github, Linkedin, Mail } from 'lucide-react'
+'use client'
+
+import { useState } from 'react'
+import { Archive, ArrowUpRight, Check, Copy, Facebook, Github, Linkedin, Mail } from 'lucide-react'
+
+const EMAIL = 'salmananik.bd@gmail.com'
 
 function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
   return (
     <section className="section-shell section contact-section" id="contact">
       <div className="contact-panel reveal">
-        <p className="eyebrow">06 / CONTACT</p>
+        <p className="eyebrow">08 / CONTACT</p>
         <h2>Let's Connect</h2>
         <p>Have an opportunity, idea, or simply want to connect?</p>
 
-        <a className="email-link" href="mailto:salmananik.bd@gmail.com">
-          <Mail size={19} />
-          salmananik.bd@gmail.com
-          <ArrowUpRight size={17} />
-        </a>
+        <div className="email-row">
+          <a className="email-link" href={`mailto:${EMAIL}`}>
+            <Mail size={19} />
+            {EMAIL}
+            <ArrowUpRight size={17} />
+          </a>
+          <button
+            type="button"
+            className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
+            onClick={handleCopy}
+            aria-label="Copy email address"
+          >
+            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+        </div>
 
         <div className="contact-links">
           <a href="https://github.com/salman-anik" target="_blank" rel="noreferrer"><Github size={17} /> GitHub ↗</a>

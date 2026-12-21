@@ -6,7 +6,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="section-shell footer-inner">
-        <span>© {year} Salman Anik. Built with React.</span>
+        <span>© {year} Salman Anik. Built with Next.js &amp; React.</span>
         <button onClick={scrollToTop}>
           Back to top ↑
         </button>
