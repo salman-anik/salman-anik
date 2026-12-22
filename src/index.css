@@ -1,4 +1,7 @@
 ﻿:root {
+  --font-inter: "Inter";
+  --font-display: "Space Grotesk";
+  --font-mono: "JetBrains Mono";
   font-family: var(--font-inter), Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #0e1116;
   background: #f6f7f9;
